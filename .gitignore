@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated database (rebuild with: python3 analysis.py)
+*.db
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Local environment (project needs no env vars or secrets)
+.env
+
+# Generated / local
+*.sqlite
+*.sqlite3
+*.log
+.coverage
+htmlcov/
+.env.*
+!.env.example

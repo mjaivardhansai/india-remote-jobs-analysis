@@ -1,0 +1,1008 @@
+{
+  "quality": {
+    "raw_rows": 2436,
+    "clean_rows": 2400,
+    "rows_dropped": 36,
+    "retention_pct": 98.52,
+    "salary_coverage_pct": 97.75,
+    "checks": [
+      {
+        "check": "job_id present & integer",
+        "passed": 2436,
+        "failed": 0,
+        "action": "drop row"
+      },
+      {
+        "check": "job_id unique (no duplicates)",
+        "passed": 2400,
+        "failed": 36,
+        "action": "keep first occurrence"
+      },
+      {
+        "check": "role present",
+        "passed": 2436,
+        "failed": 0,
+        "action": "drop row"
+      },
+      {
+        "check": "posted_date / experience / applicants parseable & in range",
+        "passed": 2400,
+        "failed": 0,
+        "action": "drop row"
+      },
+      {
+        "check": "salary present",
+        "passed": 2352,
+        "failed": 48,
+        "action": "keep row, salary = NULL"
+      },
+      {
+        "check": "salary within 1-100 LPA",
+        "passed": 2394,
+        "failed": 6,
+        "action": "keep row, salary = NULL"
+      },
+      {
+        "check": "education present",
+        "passed": 2328,
+        "failed": 72,
+        "action": "fill 'Not specified'"
+      },
+      {
+        "check": "city canonical (case/whitespace)",
+        "passed": 2388,
+        "failed": 12,
+        "action": "canonicalise spelling"
+      },
+      {
+        "check": "work_mode canonical (case/whitespace)",
+        "passed": 2392,
+        "failed": 8,
+        "action": "canonicalise spelling"
+      },
+      {
+        "check": "experience_band matches experience_years",
+        "passed": 2400,
+        "failed": 0,
+        "action": "recompute band from years"
+      }
+    ],
+    "counters": {
+      "salary_missing": 48,
+      "city_canonicalised": 12,
+      "education_missing": 72,
+      "duplicates_removed": 36,
+      "salary_out_of_range": 6,
+      "work_mode_canonicalised": 8
+    }
+  },
+  "summary": {
+    "synthetic": true,
+    "total_postings": 2400,
+    "date_range": [
+      "2026-01-01",
+      "2026-12-24"
+    ],
+    "overall_salary": {
+      "n": 2346,
+      "mean": 9.71,
+      "p25": 6.6,
+      "median": 8.7,
+      "p75": 11.7,
+      "p90": 15.55,
+      "min": 2.8,
+      "max": 34.7
+    },
+    "remote_share_pct": 65.3,
+    "entry_level_share_pct": 48.3,
+    "avg_applicants": 823,
+    "by_role": [
+      {
+        "group": "Data Analyst",
+        "postings": 374,
+        "share_pct": 15.6,
+        "remote_share_pct": 65.5,
+        "avg_applicants": 803,
+        "n": 370,
+        "mean": 7.95,
+        "p25": 5.8,
+        "median": 7.1,
+        "p75": 9.3,
+        "p90": 12.1,
+        "min": 3.6,
+        "max": 20.4
+      },
+      {
+        "group": "Business Analyst",
+        "postings": 256,
+        "share_pct": 10.7,
+        "remote_share_pct": 68.0,
+        "avg_applicants": 823,
+        "n": 247,
+        "mean": 9.12,
+        "p25": 6.6,
+        "median": 8.3,
+        "p75": 10.45,
+        "p90": 13.98,
+        "min": 4.2,
+        "max": 26.1
+      },
+      {
+        "group": "Full Stack Developer",
+        "postings": 255,
+        "share_pct": 10.6,
+        "remote_share_pct": 62.7,
+        "avg_applicants": 835,
+        "n": 248,
+        "mean": 11.56,
+        "p25": 8.7,
+        "median": 10.4,
+        "p75": 13.2,
+        "p90": 17.01,
+        "min": 5.5,
+        "max": 32.0
+      },
+      {
+        "group": "Backend Developer",
+        "postings": 248,
+        "share_pct": 10.3,
+        "remote_share_pct": 66.9,
+        "avg_applicants": 841,
+        "n": 242,
+        "mean": 10.27,
+        "p25": 7.7,
+        "median": 9.3,
+        "p75": 12.35,
+        "p90": 14.89,
+        "min": 5.0,
+        "max": 22.9
+      },
+      {
+        "group": "Junior Data Analyst",
+        "postings": 244,
+        "share_pct": 10.2,
+        "remote_share_pct": 64.8,
+        "avg_applicants": 790,
+        "n": 240,
+        "mean": 6.2,
+        "p25": 4.5,
+        "median": 5.6,
+        "p75": 7.0,
+        "p90": 9.31,
+        "min": 2.8,
+        "max": 15.2
+      },
+      {
+        "group": "Frontend Developer",
+        "postings": 236,
+        "share_pct": 9.8,
+        "remote_share_pct": 65.7,
+        "avg_applicants": 771,
+        "n": 232,
+        "mean": 9.64,
+        "p25": 6.95,
+        "median": 8.35,
+        "p75": 11.6,
+        "p90": 15.88,
+        "min": 4.5,
+        "max": 23.5
+      },
+      {
+        "group": "Data Engineer",
+        "postings": 226,
+        "share_pct": 9.4,
+        "remote_share_pct": 64.6,
+        "avg_applicants": 876,
+        "n": 223,
+        "mean": 11.99,
+        "p25": 8.95,
+        "median": 10.7,
+        "p75": 13.35,
+        "p90": 18.04,
+        "min": 5.5,
+        "max": 34.7
+      },
+      {
+        "group": "Machine Learning Engineer",
+        "postings": 206,
+        "share_pct": 8.6,
+        "remote_share_pct": 62.6,
+        "avg_applicants": 846,
+        "n": 202,
+        "mean": 14.16,
+        "p25": 10.3,
+        "median": 12.8,
+        "p75": 16.55,
+        "p90": 21.18,
+        "min": 6.9,
+        "max": 33.0
+      },
+      {
+        "group": "Data Quality Analyst",
+        "postings": 180,
+        "share_pct": 7.5,
+        "remote_share_pct": 62.8,
+        "avg_applicants": 820,
+        "n": 174,
+        "mean": 6.79,
+        "p25": 5.1,
+        "median": 6.2,
+        "p75": 8.0,
+        "p90": 10.08,
+        "min": 3.2,
+        "max": 15.1
+      },
+      {
+        "group": "Product Analyst",
+        "postings": 175,
+        "share_pct": 7.3,
+        "remote_share_pct": 69.7,
+        "avg_applicants": 847,
+        "n": 168,
+        "mean": 10.7,
+        "p25": 7.78,
+        "median": 9.8,
+        "p75": 12.53,
+        "p90": 16.49,
+        "min": 4.4,
+        "max": 22.8
+      }
+    ],
+    "by_experience_band": [
+      {
+        "group": "0-1 years (Entry)",
+        "postings": 1159,
+        "share_pct": 48.3,
+        "remote_share_pct": 64.6,
+        "avg_applicants": 1104,
+        "n": 1127,
+        "mean": 7.36,
+        "p25": 5.6,
+        "median": 7.1,
+        "p75": 8.8,
+        "p90": 10.3,
+        "min": 2.8,
+        "max": 17.2
+      },
+      {
+        "group": "2-3 years",
+        "postings": 554,
+        "share_pct": 23.1,
+        "remote_share_pct": 67.5,
+        "avg_applicants": 735,
+        "n": 541,
+        "mean": 9.53,
+        "p25": 7.3,
+        "median": 9.2,
+        "p75": 11.3,
+        "p90": 13.2,
+        "min": 4.0,
+        "max": 19.1
+      },
+      {
+        "group": "4-5 years",
+        "postings": 326,
+        "share_pct": 13.6,
+        "remote_share_pct": 67.2,
+        "avg_applicants": 413,
+        "n": 323,
+        "mean": 11.37,
+        "p25": 8.8,
+        "median": 11.1,
+        "p75": 13.5,
+        "p90": 15.98,
+        "min": 5.5,
+        "max": 23.2
+      },
+      {
+        "group": "6-8 years",
+        "postings": 226,
+        "share_pct": 9.4,
+        "remote_share_pct": 63.7,
+        "avg_applicants": 424,
+        "n": 221,
+        "mean": 14.53,
+        "p25": 11.4,
+        "median": 14.2,
+        "p75": 17.2,
+        "p90": 19.8,
+        "min": 5.4,
+        "max": 28.9
+      },
+      {
+        "group": "9+ years",
+        "postings": 135,
+        "share_pct": 5.6,
+        "remote_share_pct": 60.7,
+        "avg_applicants": 430,
+        "n": 134,
+        "mean": 18.25,
+        "p25": 13.93,
+        "median": 17.9,
+        "p75": 20.6,
+        "p90": 25.92,
+        "min": 6.7,
+        "max": 34.7
+      }
+    ],
+    "by_city": [
+      {
+        "group": "Bengaluru",
+        "postings": 575,
+        "share_pct": 24.0,
+        "remote_share_pct": 56.9,
+        "avg_applicants": 783,
+        "n": 562,
+        "mean": 10.07,
+        "p25": 7.2,
+        "median": 9.1,
+        "p75": 11.8,
+        "p90": 15.68,
+        "min": 3.5,
+        "max": 31.7
+      },
+      {
+        "group": "Remote - India",
+        "postings": 392,
+        "share_pct": 16.3,
+        "remote_share_pct": 100.0,
+        "avg_applicants": 945,
+        "n": 382,
+        "mean": 9.88,
+        "p25": 6.62,
+        "median": 8.9,
+        "p75": 11.8,
+        "p90": 16.08,
+        "min": 3.0,
+        "max": 34.7
+      },
+      {
+        "group": "Hyderabad",
+        "postings": 387,
+        "share_pct": 16.1,
+        "remote_share_pct": 63.3,
+        "avg_applicants": 801,
+        "n": 378,
+        "mean": 9.53,
+        "p25": 6.4,
+        "median": 8.4,
+        "p75": 11.1,
+        "p90": 15.4,
+        "min": 3.4,
+        "max": 33.0
+      },
+      {
+        "group": "Pune",
+        "postings": 281,
+        "share_pct": 11.7,
+        "remote_share_pct": 58.4,
+        "avg_applicants": 832,
+        "n": 275,
+        "mean": 9.21,
+        "p25": 6.5,
+        "median": 8.2,
+        "p75": 10.95,
+        "p90": 14.02,
+        "min": 3.4,
+        "max": 27.1
+      },
+      {
+        "group": "Chennai",
+        "postings": 269,
+        "share_pct": 11.2,
+        "remote_share_pct": 57.2,
+        "avg_applicants": 748,
+        "n": 265,
+        "mean": 9.5,
+        "p25": 6.5,
+        "median": 8.5,
+        "p75": 11.6,
+        "p90": 15.76,
+        "min": 2.8,
+        "max": 27.7
+      },
+      {
+        "group": "Delhi NCR",
+        "postings": 251,
+        "share_pct": 10.5,
+        "remote_share_pct": 57.8,
+        "avg_applicants": 794,
+        "n": 245,
+        "mean": 9.4,
+        "p25": 6.6,
+        "median": 8.7,
+        "p75": 11.8,
+        "p90": 14.48,
+        "min": 3.0,
+        "max": 26.2
+      },
+      {
+        "group": "Mumbai",
+        "postings": 245,
+        "share_pct": 10.2,
+        "remote_share_pct": 57.6,
+        "avg_applicants": 861,
+        "n": 239,
+        "mean": 10.02,
+        "p25": 6.55,
+        "median": 8.7,
+        "p75": 12.5,
+        "p90": 16.42,
+        "min": 3.3,
+        "max": 33.0
+      }
+    ],
+    "by_work_mode": [
+      {
+        "group": "Remote",
+        "postings": 1568,
+        "share_pct": 65.3,
+        "remote_share_pct": 100.0,
+        "avg_applicants": 958,
+        "n": 1535,
+        "mean": 9.82,
+        "p25": 6.7,
+        "median": 8.9,
+        "p75": 11.9,
+        "p90": 15.7,
+        "min": 3.0,
+        "max": 34.7
+      },
+      {
+        "group": "Hybrid",
+        "postings": 461,
+        "share_pct": 19.2,
+        "remote_share_pct": 0.0,
+        "avg_applicants": 665,
+        "n": 452,
+        "mean": 9.5,
+        "p25": 6.6,
+        "median": 8.5,
+        "p75": 11.4,
+        "p90": 15.69,
+        "min": 2.8,
+        "max": 27.3
+      },
+      {
+        "group": "On-site",
+        "postings": 371,
+        "share_pct": 15.5,
+        "remote_share_pct": 0.0,
+        "avg_applicants": 450,
+        "n": 359,
+        "mean": 9.5,
+        "p25": 6.5,
+        "median": 8.4,
+        "p75": 11.3,
+        "p90": 14.92,
+        "min": 3.0,
+        "max": 29.4
+      }
+    ],
+    "by_company_type": [
+      {
+        "group": "Startup",
+        "postings": 804,
+        "share_pct": 33.5,
+        "remote_share_pct": 61.2,
+        "avg_applicants": 813,
+        "n": 785,
+        "mean": 9.18,
+        "p25": 6.4,
+        "median": 8.3,
+        "p75": 10.7,
+        "p90": 14.72,
+        "min": 3.0,
+        "max": 33.0
+      },
+      {
+        "group": "Mid-size",
+        "postings": 803,
+        "share_pct": 33.5,
+        "remote_share_pct": 69.1,
+        "avg_applicants": 810,
+        "n": 786,
+        "mean": 9.85,
+        "p25": 6.8,
+        "median": 8.9,
+        "p75": 12.0,
+        "p90": 15.6,
+        "min": 3.4,
+        "max": 31.7
+      },
+      {
+        "group": "Enterprise",
+        "postings": 503,
+        "share_pct": 21.0,
+        "remote_share_pct": 65.8,
+        "avg_applicants": 862,
+        "n": 494,
+        "mean": 10.88,
+        "p25": 7.4,
+        "median": 9.6,
+        "p75": 13.0,
+        "p90": 17.3,
+        "min": 3.2,
+        "max": 34.7
+      },
+      {
+        "group": "Agency",
+        "postings": 290,
+        "share_pct": 12.1,
+        "remote_share_pct": 65.5,
+        "avg_applicants": 819,
+        "n": 281,
+        "mean": 8.76,
+        "p25": 6.0,
+        "median": 8.1,
+        "p75": 10.9,
+        "p90": 13.2,
+        "min": 2.8,
+        "max": 20.8
+      }
+    ],
+    "by_industry": [
+      {
+        "group": "Healthcare",
+        "postings": 327,
+        "share_pct": 13.6,
+        "remote_share_pct": 68.8,
+        "avg_applicants": 848,
+        "n": 321,
+        "mean": 9.61,
+        "p25": 6.6,
+        "median": 8.7,
+        "p75": 11.5,
+        "p90": 14.7,
+        "min": 3.0,
+        "max": 31.7
+      },
+      {
+        "group": "Media",
+        "postings": 319,
+        "share_pct": 13.3,
+        "remote_share_pct": 65.2,
+        "avg_applicants": 840,
+        "n": 313,
+        "mean": 9.23,
+        "p25": 6.6,
+        "median": 8.3,
+        "p75": 11.4,
+        "p90": 13.88,
+        "min": 2.8,
+        "max": 25.7
+      },
+      {
+        "group": "EdTech",
+        "postings": 317,
+        "share_pct": 13.2,
+        "remote_share_pct": 67.8,
+        "avg_applicants": 828,
+        "n": 304,
+        "mean": 10.17,
+        "p25": 7.1,
+        "median": 9.5,
+        "p75": 11.8,
+        "p90": 15.67,
+        "min": 3.4,
+        "max": 33.0
+      },
+      {
+        "group": "SaaS",
+        "postings": 301,
+        "share_pct": 12.5,
+        "remote_share_pct": 63.8,
+        "avg_applicants": 816,
+        "n": 295,
+        "mean": 9.5,
+        "p25": 6.45,
+        "median": 8.2,
+        "p75": 11.25,
+        "p90": 16.16,
+        "min": 3.4,
+        "max": 34.7
+      },
+      {
+        "group": "E-commerce",
+        "postings": 294,
+        "share_pct": 12.2,
+        "remote_share_pct": 67.3,
+        "avg_applicants": 859,
+        "n": 283,
+        "mean": 9.82,
+        "p25": 6.8,
+        "median": 8.7,
+        "p75": 11.5,
+        "p90": 16.0,
+        "min": 3.4,
+        "max": 28.6
+      },
+      {
+        "group": "Fintech",
+        "postings": 292,
+        "share_pct": 12.2,
+        "remote_share_pct": 64.0,
+        "avg_applicants": 797,
+        "n": 289,
+        "mean": 10.01,
+        "p25": 6.5,
+        "median": 9.1,
+        "p75": 12.1,
+        "p90": 16.46,
+        "min": 3.5,
+        "max": 29.4
+      },
+      {
+        "group": "IT Services",
+        "postings": 290,
+        "share_pct": 12.1,
+        "remote_share_pct": 61.0,
+        "avg_applicants": 818,
+        "n": 285,
+        "mean": 9.48,
+        "p25": 6.5,
+        "median": 8.6,
+        "p75": 11.3,
+        "p90": 14.96,
+        "min": 3.0,
+        "max": 32.0
+      },
+      {
+        "group": "Logistics",
+        "postings": 260,
+        "share_pct": 10.8,
+        "remote_share_pct": 63.8,
+        "avg_applicants": 768,
+        "n": 256,
+        "mean": 9.94,
+        "p25": 6.7,
+        "median": 9.0,
+        "p75": 12.5,
+        "p90": 16.0,
+        "min": 3.1,
+        "max": 27.7
+      }
+    ],
+    "monthly": [
+      {
+        "month": "2026-01",
+        "index": 1,
+        "postings": 162,
+        "remote_share_pct": 80.2,
+        "median_salary": 8.6,
+        "avg_applicants": 903
+      },
+      {
+        "month": "2026-02",
+        "index": 2,
+        "postings": 174,
+        "remote_share_pct": 63.2,
+        "median_salary": 8.3,
+        "avg_applicants": 810
+      },
+      {
+        "month": "2026-03",
+        "index": 3,
+        "postings": 172,
+        "remote_share_pct": 68.0,
+        "median_salary": 8.6,
+        "avg_applicants": 852
+      },
+      {
+        "month": "2026-04",
+        "index": 4,
+        "postings": 175,
+        "remote_share_pct": 74.3,
+        "median_salary": 8.5,
+        "avg_applicants": 884
+      },
+      {
+        "month": "2026-05",
+        "index": 5,
+        "postings": 206,
+        "remote_share_pct": 68.4,
+        "median_salary": 8.8,
+        "avg_applicants": 826
+      },
+      {
+        "month": "2026-06",
+        "index": 6,
+        "postings": 197,
+        "remote_share_pct": 64.0,
+        "median_salary": 8.6,
+        "avg_applicants": 863
+      },
+      {
+        "month": "2026-07",
+        "index": 7,
+        "postings": 201,
+        "remote_share_pct": 60.2,
+        "median_salary": 9.1,
+        "avg_applicants": 825
+      },
+      {
+        "month": "2026-08",
+        "index": 8,
+        "postings": 227,
+        "remote_share_pct": 65.6,
+        "median_salary": 8.8,
+        "avg_applicants": 864
+      },
+      {
+        "month": "2026-09",
+        "index": 9,
+        "postings": 222,
+        "remote_share_pct": 64.9,
+        "median_salary": 8.9,
+        "avg_applicants": 833
+      },
+      {
+        "month": "2026-10",
+        "index": 10,
+        "postings": 222,
+        "remote_share_pct": 63.5,
+        "median_salary": 8.9,
+        "avg_applicants": 798
+      },
+      {
+        "month": "2026-11",
+        "index": 11,
+        "postings": 245,
+        "remote_share_pct": 60.0,
+        "median_salary": 9.25,
+        "avg_applicants": 696
+      },
+      {
+        "month": "2026-12",
+        "index": 12,
+        "postings": 197,
+        "remote_share_pct": 56.9,
+        "median_salary": 8.3,
+        "avg_applicants": 775
+      }
+    ],
+    "monthly_postings_trend": {
+      "slope": 5.86,
+      "intercept": 161.909,
+      "r_squared": 0.672,
+      "n": 12,
+      "residual_std": 15.476
+    },
+    "remote_share_trend": {
+      "slope": -1.314,
+      "intercept": 74.308,
+      "r_squared": 0.547,
+      "n": 12,
+      "residual_std": 4.524
+    },
+    "forecast_next_3_months": [
+      {
+        "month_index": 13,
+        "label": "2027-01",
+        "forecast_postings": 238,
+        "forecast_remote_share_pct": 57.2
+      },
+      {
+        "month_index": 14,
+        "label": "2027-02",
+        "forecast_postings": 244,
+        "forecast_remote_share_pct": 55.9
+      },
+      {
+        "month_index": 15,
+        "label": "2027-03",
+        "forecast_postings": 250,
+        "forecast_remote_share_pct": 54.6
+      }
+    ],
+    "top_skills": [
+      {
+        "skill": "SQL",
+        "mentions": 1433,
+        "share_pct": 59.7
+      },
+      {
+        "skill": "Python",
+        "mentions": 1050,
+        "share_pct": 43.8
+      },
+      {
+        "skill": "Excel",
+        "mentions": 644,
+        "share_pct": 26.8
+      },
+      {
+        "skill": "JavaScript",
+        "mentions": 392,
+        "share_pct": 16.3
+      },
+      {
+        "skill": "Communication",
+        "mentions": 351,
+        "share_pct": 14.6
+      },
+      {
+        "skill": "Power BI",
+        "mentions": 344,
+        "share_pct": 14.3
+      },
+      {
+        "skill": "Tableau",
+        "mentions": 337,
+        "share_pct": 14.0
+      },
+      {
+        "skill": "React",
+        "mentions": 282,
+        "share_pct": 11.8
+      },
+      {
+        "skill": "Statistics",
+        "mentions": 262,
+        "share_pct": 10.9
+      },
+      {
+        "skill": "REST APIs",
+        "mentions": 253,
+        "share_pct": 10.5
+      },
+      {
+        "skill": "Data Cleaning",
+        "mentions": 244,
+        "share_pct": 10.2
+      },
+      {
+        "skill": "Java",
+        "mentions": 184,
+        "share_pct": 7.7
+      },
+      {
+        "skill": "AWS",
+        "mentions": 182,
+        "share_pct": 7.6
+      },
+      {
+        "skill": "Node.js",
+        "mentions": 177,
+        "share_pct": 7.4
+      },
+      {
+        "skill": "HTML",
+        "mentions": 177,
+        "share_pct": 7.4
+      }
+    ],
+    "skill_cooccurrence": [
+      {
+        "skill_a": "Python",
+        "skill_b": "SQL",
+        "pair": "Python + SQL",
+        "count": 673,
+        "share_pct": 28.0,
+        "lift": 1.07
+      },
+      {
+        "skill_a": "Excel",
+        "skill_b": "SQL",
+        "pair": "Excel + SQL",
+        "count": 503,
+        "share_pct": 21.0,
+        "lift": 1.31
+      },
+      {
+        "skill_a": "Communication",
+        "skill_b": "SQL",
+        "pair": "Communication + SQL",
+        "count": 272,
+        "share_pct": 11.3,
+        "lift": 1.3
+      },
+      {
+        "skill_a": "Power BI",
+        "skill_b": "SQL",
+        "pair": "Power BI + SQL",
+        "count": 267,
+        "share_pct": 11.1,
+        "lift": 1.3
+      },
+      {
+        "skill_a": "SQL",
+        "skill_b": "Tableau",
+        "pair": "SQL + Tableau",
+        "count": 256,
+        "share_pct": 10.7,
+        "lift": 1.27
+      },
+      {
+        "skill_a": "Excel",
+        "skill_b": "Python",
+        "pair": "Excel + Python",
+        "count": 255,
+        "share_pct": 10.6,
+        "lift": 0.91
+      },
+      {
+        "skill_a": "JavaScript",
+        "skill_b": "React",
+        "pair": "JavaScript + React",
+        "count": 211,
+        "share_pct": 8.8,
+        "lift": 4.58
+      },
+      {
+        "skill_a": "Data Cleaning",
+        "skill_b": "SQL",
+        "pair": "Data Cleaning + SQL",
+        "count": 187,
+        "share_pct": 7.8,
+        "lift": 1.28
+      },
+      {
+        "skill_a": "Excel",
+        "skill_b": "Power BI",
+        "pair": "Excel + Power BI",
+        "count": 181,
+        "share_pct": 7.5,
+        "lift": 1.96
+      },
+      {
+        "skill_a": "Communication",
+        "skill_b": "Excel",
+        "pair": "Communication + Excel",
+        "count": 167,
+        "share_pct": 7.0,
+        "lift": 1.77
+      },
+      {
+        "skill_a": "SQL",
+        "skill_b": "Statistics",
+        "pair": "SQL + Statistics",
+        "count": 166,
+        "share_pct": 6.9,
+        "lift": 1.06
+      },
+      {
+        "skill_a": "Excel",
+        "skill_b": "Tableau",
+        "pair": "Excel + Tableau",
+        "count": 164,
+        "share_pct": 6.8,
+        "lift": 1.81
+      }
+    ],
+    "entry_level_funnel": [
+      {
+        "stage": "All postings",
+        "count": 2400,
+        "share_of_all_pct": 100.0
+      },
+      {
+        "stage": "Entry-level (0-1 yrs)",
+        "count": 1159,
+        "share_of_all_pct": 48.3
+      },
+      {
+        "stage": "Entry-level + Remote",
+        "count": 749,
+        "share_of_all_pct": 31.2
+      },
+      {
+        "stage": "Entry-level + Remote + Data role",
+        "count": 519,
+        "share_of_all_pct": 21.6
+      }
+    ],
+    "correlations": {
+      "experience_vs_salary": 0.721,
+      "applicants_vs_salary": -0.297,
+      "experience_vs_applicants": -0.483
+    },
+    "regression_salary_on_experience": {
+      "slope": 1.0764,
+      "intercept": 6.9151,
+      "r_squared": 0.5197,
+      "n": 2346,
+      "residual_std": 3.024
+    }
+  }
+}
