@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/);
 versioning follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- README now shows a live GitHub Actions CI status badge (instead of a
+  static one) and embeds a chart-preview section with four of the
+  generated SVG charts, so visitors see the analysis output without
+  opening the report or dashboard first.
+
 ## [2.0.0] — 2026-12-18
 
 Professional-grade upgrade of the original portfolio project.
